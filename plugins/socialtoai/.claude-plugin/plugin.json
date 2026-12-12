@@ -1,13 +1,14 @@
 {
   "name": "socialtoai",
-  "description": "Read public social media posts, comments, profiles and trends from 18 platforms. Pay per call.",
-  "version": "2.2.0",
+  "description": "Read public social media posts, comments, profiles and trends from 19 platforms. Pay per call.",
+  "version": "2.3.0",
   "author": {
     "name": "SocialToAI",
     "email": "support@socialtoai.com"
   },
   "homepage": "https://socialtoai.com/?utm_source=claude-plugins&utm_medium=directory",
   "repository": "https://github.com/socialtoai/socialtoai-skills",
+  "privacyPolicyUrl": "https://socialtoai.com/privacy/",
   "keywords": [
     "mcp-server",
     "social-media",
@@ -29,6 +30,7 @@
     "zhihu",
     "kuaishou",
     "wechat-channels",
+    "tieba",
     "meta-ad-library",
     "google-ads-transparency"
   ],

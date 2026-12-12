@@ -2,19 +2,21 @@
 
 [English](README.md)
 
-9 个技能，让 AI 读社交媒体上的公开内容，交回一份做好的结果。**只读公开内容，不发帖。** 不用你的平台账号，不会牵连你的账号。SocialToAI 团队发布。
+12 个技能，让 AI 读 X、Reddit、TikTok、Instagram、YouTube、LinkedIn、小红书、抖音等平台上的公开内容，交回一份做好的结果：一张能直接用的表，每行都能点回原帖，并写明花了多少积分。**只读公开内容，不发帖。** 不用你的平台账号。SocialToAI 团队发布。
 
 ## 你会拿到什么
 
-2026-10-18 在线上真实跑的一次（[完整过程](https://socialtoai.com/zh/docs/guides/read-reddit-and-x-for-product-complaints/?utm_source=github&utm_medium=repo&utm_campaign=socialtoai-skills-20261106)）：
+2026-12-10 在线上真实跑的一次（[整张表](plugins/socialtoai/skills/brand-weekly-across-platforms/examples/example.md)）：
 
-> **你：** Reddit 和 X 上大家怎么吐槽升降桌？
+> **你：** 这周 Notion 在 X、Reddit、TikTok、Instagram、YouTube 上都被怎么说？出一张表，带帖子。
 >
-> **AI：** 读了 173 条评论，162 条能判断，55 条在吐槽。腰背和脖子疼 12%（20 条），忘记切换 11%（18 条），站久了脚疼 8%（13 条），每条都能点回原评论。
+> **AI：** 5 个平台读了 140 条，111 条在说 Notion：正面 49%、中性 31%、负面 21%。Reddit 最特别，负面 57%（23 条里 13 条），主要是免费版新加的块数上限；TikTok 正面 88%（25 条里 22 条）。每个平台一行，下面列出各平台热度最高的帖子和链接。
 >
-> **花费：** 88 积分，$0.29。
+> **花费：** 84 积分，$0.28。
+>
+> 想每周一自动收到，就说“每周盯着它”。
 
-工作在我们这边做完，AI 不用花几万 token 自己拼调用。
+工作在我们这边做完，AI 不用花几万 token 自己拼调用。品牌表和关键词表都能一句话改成定时盯着：之后每周或每天把新结果发到邮箱、Webhook，或飞书、企业微信、Slack 群。
 
 ## 安装
 
@@ -23,7 +25,7 @@
 npx skills add socialtoai/socialtoai-skills
 
 # 只装一个
-npx skills add socialtoai/socialtoai-skills --skill wechat-account-digest
+npx skills add socialtoai/socialtoai-skills --skill keyword-new-posts
 ```
 
 ```bash
@@ -33,14 +35,19 @@ npx skills add socialtoai/socialtoai-skills --skill wechat-account-digest
 /mcp
 ```
 
+其他 MCP 客户端：添加 `https://mcp.socialtoai.com/mcp`，登录即可。各客户端步骤见 [socialtoai-mcp](https://github.com/socialtoai/socialtoai-mcp)。
+
 不装插件时，第一次用会请你接入：一条命令或一个地址，然后登录。登录时自动建账户，送 **100 积分，不用绑卡**。中途积分用完，技能会把做完的部分交给你，给一个购买链接，买完从停下的地方继续。
 
 ## 技能清单
 
-积分为 2026-11-05 查询。每个技能都写明费用，跑得多之前会先报价。
+每个技能都写明费用，跑得多之前会先报价。前三个的积分为 2026-12-10 查询，其余为 2026-11-05。
 
 | 技能 | 你给它 | 你拿到 | 积分约 | 示例 |
 | --- | --- | --- | --- | --- |
+| `brand-weekly-across-platforms` | 一个品牌或竞品名 | 本周跨平台证据表：X、Reddit、TikTok、Instagram、YouTube、小红书等，每平台的正负面、主要说法、热度最高的帖子和链接 | 84（5 个平台），120（6 个） | [录制](plugins/socialtoai/skills/brand-weekly-across-platforms/examples/example.md) |
+| `keyword-new-posts` | 关键词和起止日期 | 各平台新帖去重后的一张表，带链接；一句话改成每天推送 | 每轮 10–22 | [录制](plugins/socialtoai/skills/keyword-new-posts/examples/example.md) |
+| `comment-pain-table` | 任意平台的帖子链接 | 痛点、诉求、提到的替代品三栏表，每条带出处评论链接 | 6（3 个帖子） | [录制](plugins/socialtoai/skills/comment-pain-table/examples/example.md) |
 | `reddit-x-complaints` | 一个产品 | 抱怨分类和占比、期待、换用信号 | 88 | [录制](plugins/socialtoai/skills/reddit-x-complaints/examples/example.md) |
 | `xiaohongshu-competitor-notes` | 竞品链接或关键词 | 跑赢平时的笔记、逐篇拆解、选题 | 126–186 | [录制](plugins/socialtoai/skills/xiaohongshu-competitor-notes/examples/example.md) |
 | `douyin-comment-pain-points` | 视频链接或关键词 | 按占比排序的痛点，用评论者原话 | 62 | [录制](plugins/socialtoai/skills/douyin-comment-pain-points/examples/example.md) |
@@ -51,10 +58,14 @@ npx skills add socialtoai/socialtoai-skills --skill wechat-account-digest
 | `trending-topic-ideas` | 一个领域 | 10 个带证据的选题 | 118 | [录制](plugins/socialtoai/skills/trending-topic-ideas/examples/example.md) |
 | `wechat-account-digest` | 一篇文章链接 | 公众号摘要，可选定时监控 | 72 | [仅格式示例，非录制](plugins/socialtoai/skills/wechat-account-digest/examples/example.md) |
 
-标“录制”的示例来自真实录制，每个都写明哪些部分来自录制。`socialtoai` 是它们背后的参考技能，列出全部平台、调用和价格（18 个平台，216 个调用）。当前价格，不用 Key：https://api.socialtoai.com/v1/capabilities 。$10 = 3,000 积分，失败不扣。
+标“录制”的示例来自真实录制，每个都写明哪些部分来自录制。`socialtoai` 是它们背后的参考技能，列出全部平台、调用和价格（19 个平台，另有 Meta 和 Google 两个广告库）。当前价格，不用 Key：https://api.socialtoai.com/v1/capabilities 。$10 = 3,000 积分，失败不扣。
 
-## 接其他客户端
+### 该用哪一个
 
-MCP 地址：`https://mcp.socialtoai.com/mcp`。各客户端步骤见 [socialtoai-mcp](https://github.com/socialtoai/socialtoai-mcp)。
+- **看一个品牌在各平台的表现：** `brand-weekly-across-platforms` 出本周跨平台证据表，你点名的平台都在一张表里，每个数字背后的帖子都列出来，还能改成每周一自动推送。`weekly-brand-report` 是可以转发的周报：和上周比、和最多 2 个竞品比，最多 5 个平台。`overseas-reputation-check` 看品牌在海外的口碑，带翻译。
+- **读评论：** `comment-pain-table` 从帖子链接出发，任意平台混着来，一张表给出痛点、诉求和提到的替代品。`reddit-x-complaints` 从产品名出发，自己去 Reddit 和 X 找讨论帖；`douyin-comment-pain-points` 对抖音视频做同样的事。两个旧技能都保留：手里只有产品名、没有链接时用它们。
+- **看有什么新内容：** 一个词在多个平台的新帖用 `keyword-new-posts`；一个领域现在什么火用 `trending-topic-ideas`。
+
+## 支持
 
 支持：support@socialtoai.com。MIT 许可。SocialToAI 团队发布。

@@ -2,19 +2,21 @@
 
 [中文](README.zh.md)
 
-Nine skills that let your AI read public social media and hand back a finished job. **They read public content and do not post.** Your own platform accounts stay out of it. Published by the SocialToAI team.
+Twelve skills that let your AI read public social media on X, Reddit, TikTok, Instagram, YouTube, LinkedIn, Xiaohongshu, Douyin and more, and hand back a finished job: a table you can use as it is, every row linked to the original post, with what it cost. **They read public content and do not post.** Your own platform accounts stay out of it. Published by the SocialToAI team.
 
 ## What you get back
 
-A recorded run on the live service, 2026-10-18 ([whole run](https://socialtoai.com/docs/guides/read-reddit-and-x-for-product-complaints/?utm_source=github&utm_medium=repo&utm_campaign=socialtoai-skills-20261106)):
+A recorded run on the live service, 2026-12-10 ([the whole table](plugins/socialtoai/skills/brand-weekly-across-platforms/examples/example.md)):
 
-> **You:** What do people complain about with standing desks on Reddit and X?
+> **You:** How was Notion talked about this week on X, Reddit, TikTok, Instagram and YouTube? One table, with the posts.
 >
-> **Your AI:** 173 comments read, 162 could be judged, 55 complain. Back and neck pain 12% (20 comments), forgetting to switch 11% (18), sore feet 8% (13), each linked to its comment.
+> **Your AI:** 140 posts read on 5 platforms, 111 about Notion: 49% positive, 31% neutral, 21% negative. Reddit is the outlier at 57% negative (13 of 23), mostly about the Free plan's new block limit; TikTok is 88% positive (22 of 25). A row per platform, the top posts of each with their links.
 >
-> **Spent:** 88 credits, $0.29.
+> **Spent:** 84 credits, $0.28.
+>
+> Want this every Monday without asking? Say “watch it every week”.
 
-The work happens on our side, so your AI does not spend tens of thousands of tokens stitching calls together.
+The work happens on our side, so your AI does not spend tens of thousands of tokens stitching calls together. The brand table and the keyword table each become a watch with one sentence: the new results arrive every week or every day by email, webhook or a Feishu, WeCom or Slack group.
 
 ## Install
 
@@ -23,7 +25,7 @@ The work happens on our side, so your AI does not spend tens of thousands of tok
 npx skills add socialtoai/socialtoai-skills
 
 # Only one skill
-npx skills add socialtoai/socialtoai-skills --skill wechat-account-digest
+npx skills add socialtoai/socialtoai-skills --skill keyword-new-posts
 ```
 
 ```bash
@@ -33,14 +35,19 @@ npx skills add socialtoai/socialtoai-skills --skill wechat-account-digest
 /mcp
 ```
 
+Any other MCP client: add `https://mcp.socialtoai.com/mcp` and sign in. Setup for each client: [socialtoai-mcp](https://github.com/socialtoai/socialtoai-mcp).
+
 Without the plugin, your AI asks you to connect the first time: one command or one address, then sign in. Signing in creates the account with **100 free credits, no card**. If credits run out midway, the skill hands over what is finished, gives you a link to buy more, and continues from where it stopped.
 
 ## The skills
 
-Credits checked on 2026-11-05. Each skill states its cost and quotes before larger runs.
+Each skill states its cost and quotes before larger runs. Credits of the first three checked on 2026-12-10, the others on 2026-11-05.
 
 | Skill | You hand it | You get | Credits, about | Example |
 | --- | --- | --- | --- | --- |
+| `brand-weekly-across-platforms` | A brand or competitor | This week's table across X, Reddit, TikTok, Instagram, YouTube, Xiaohongshu and more: attitude, what is said most, top posts with links | 84 (5 platforms), 120 (6) | [recorded](plugins/socialtoai/skills/brand-weekly-across-platforms/examples/example.md) |
+| `keyword-new-posts` | A keyword and dates | New posts on every platform, de-duplicated into one table with links; one sentence makes it a daily push | 10–22 a round | [recorded](plugins/socialtoai/skills/keyword-new-posts/examples/example.md) |
+| `comment-pain-table` | Post links from any platforms | Pain points, asks and alternatives mentioned, each linked to its comment | 6 (3 posts) | [recorded](plugins/socialtoai/skills/comment-pain-table/examples/example.md) |
 | `reddit-x-complaints` | A product | Complaint clusters with shares, wishes, switching signals | 88 | [recorded](plugins/socialtoai/skills/reddit-x-complaints/examples/example.md) |
 | `xiaohongshu-competitor-notes` | Competitor links or a keyword | Which notes beat the usual, taken apart, plus note ideas | 126–186 | [recorded](plugins/socialtoai/skills/xiaohongshu-competitor-notes/examples/example.md) |
 | `douyin-comment-pain-points` | Video links or a keyword | Pain points ranked, in commenters' words | 62 | [recorded](plugins/socialtoai/skills/douyin-comment-pain-points/examples/example.md) |
@@ -51,10 +58,14 @@ Credits checked on 2026-11-05. Each skill states its cost and quotes before larg
 | `trending-topic-ideas` | A niche | 10 ideas with evidence from hot lists and breakouts | 118 | [recorded](plugins/socialtoai/skills/trending-topic-ideas/examples/example.md) |
 | `wechat-account-digest` | An article link | A digest of the account, and an optional daily watch | 72 | [format only, not a recording](plugins/socialtoai/skills/wechat-account-digest/examples/example.md) |
 
-Examples marked recorded are built from recorded runs; each says which parts came from the run. `socialtoai` is the reference skill behind them, with every platform, call and price (216 calls on 18 platforms). Current prices, no key: https://api.socialtoai.com/v1/capabilities . $10 buys 3,000 credits; failed calls are free.
+Examples marked recorded are built from recorded runs; each says which parts came from the run. `socialtoai` is the reference skill behind them, with every platform, call and price (19 platforms, plus the Meta and Google ad libraries). Current prices, no key: https://api.socialtoai.com/v1/capabilities . $10 buys 3,000 credits; failed calls are free.
 
-## Connect any other client
+### Which one to pick
 
-MCP address: `https://mcp.socialtoai.com/mcp`. Setup for each client: [socialtoai-mcp](https://github.com/socialtoai/socialtoai-mcp).
+- **A brand across platforms:** `brand-weekly-across-platforms` gives this week's evidence table on every platform you name, with the posts behind each number, and turns into a Monday watch. `weekly-brand-report` is the report to forward: compared with last week and with up to 2 competitors, on up to 5 platforms. `overseas-reputation-check` reads a brand abroad, with translations.
+- **Comments:** `comment-pain-table` works from post links on any platforms, mixed, and gives pains, asks and alternatives in one table. `reddit-x-complaints` starts from a product name and finds the Reddit and X threads itself. `douyin-comment-pain-points` does the same for Douyin videos. Both stay; use them when you have a name, not links.
+- **What is new:** `keyword-new-posts` for a term on many platforms; `trending-topic-ideas` for what is hot in a niche.
+
+## Support
 
 Support: support@socialtoai.com. MIT licence. Published by the SocialToAI team.

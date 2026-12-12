@@ -1,11 +1,11 @@
 ---
 name: socialtoai
-description: "Read publicly visible social media content (posts, comments, profiles, trends) on TikTok, Instagram, X (Twitter), Reddit, YouTube, Facebook, LinkedIn, Threads, Telegram, Pinterest, Xiaohongshu (RedNote), Douyin, Weibo, WeChat Articles, Bilibili, Zhihu, Kuaishou, WeChat Channels, Meta Ad Library, Google Ads Transparency through the SocialToAI MCP server or HTTP API. Use it when the user asks what people say or post on these platforms, or wants a post, its comments, an account or a trending list. 需要读取社交媒体上公开可见的帖子、评论、账号或热榜时使用。"
+description: "Read publicly visible social media content (posts, comments, profiles, trends) on TikTok, Instagram, X (Twitter), Reddit, YouTube, Facebook, LinkedIn, Threads, Telegram, Pinterest, Xiaohongshu (RedNote), Douyin, Weibo, WeChat Articles, Bilibili, Zhihu, Kuaishou, WeChat Channels, Baidu Tieba, Meta Ad Library, Google Ads Transparency through the SocialToAI MCP server or HTTP API. Use it when the user asks what people say or post on these platforms, or wants a post, its comments, an account or a trending list. 需要读取社交媒体上公开可见的帖子、评论、账号或热榜时使用。"
 ---
 
 # SocialToAI
 
-SocialToAI is an API and MCP server that lets AI tools read publicly visible social media content (posts, comments, profiles and trends) from 18 platforms, including TikTok, Instagram, X (Twitter), Reddit, YouTube, Xiaohongshu (RedNote), Douyin, Weibo. It is billed in prepaid credits, and failed calls are free.
+SocialToAI is an API and MCP server that lets AI tools read publicly visible social media content (posts, comments, profiles and trends) from 19 platforms, including TikTok, Instagram, X (Twitter), Reddit, YouTube, Xiaohongshu (RedNote), Douyin, Weibo. It is billed in prepaid credits, and failed calls are free.
 
 ## Connect
 
@@ -37,22 +37,23 @@ Find posts or accounts by keyword. `POST https://api.socialtoai.com/v1/search`
 | linkedin | `linkedin.search` | 2 | query | published_within |
 | threads | `threads.search` | 2 | query | since, until |
 | pinterest | `pinterest.search` | 2 | query | - |
-| xiaohongshu | `xiaohongshu.search` | 12 | query | sort |
+| xiaohongshu | `xiaohongshu.search` | 12 | query | sort, type, published_within |
 | xiaohongshu (type=user) | `xiaohongshu.search:user` | 12 | query | - |
 | xiaohongshu (type=image) | `xiaohongshu.search:image` | 12 | query | - |
 | douyin | `douyin.search` | 12 | query | sort, published_within |
 | douyin (type=user) | `douyin.search:user` | 2 | query | - |
 | weibo | `weibo.search` | 2 | query | - |
 | weibo (type=user) | `weibo.search:user` | 2 | query | - |
-| wechat | `wechat.search` | 12 | query | sort, published_within |
-| wechat (type=user) | `wechat.search:user` | 102 | query | - |
+| wechat | `wechat.search` | 12 | query | sort, published_within, type |
+| wechat (type=user) | `wechat.search:user` | 12 | query | - |
 | bilibili | `bilibili.search` | 2 | query | sort |
 | zhihu | `zhihu.search` | 2 | query | type, sort |
 | zhihu (type=user) | `zhihu.search:user` | 2 | query | - |
-| kuaishou | `kuaishou.search` | 12 | query | - |
-| kuaishou (type=user) | `kuaishou.search:user` | 12 | query | - |
+| kuaishou | `kuaishou.search` | 12 | query | sort, published_within, duration |
+| kuaishou (type=user) | `kuaishou.search:user` | 12 | query | filter, gender, sort |
 | wechat_channels | `wechat_channels.search` | 12 | query | sort, published_within |
 | wechat_channels (type=user) | `wechat_channels.search:user` | 36 | query | - |
+| tieba | `tieba.search` | 13 | query | sort |
 
 ### trending
 
@@ -63,7 +64,8 @@ What is hot right now. `POST https://api.socialtoai.com/v1/trending`
 | x | `x.trending` | 6 | - | board, region |
 | reddit | `reddit.trending` | 2 | - | board |
 | reddit (type=trends) | `reddit.trending:trends` | 2 | - | board |
-| xiaohongshu | `xiaohongshu.trending` | 12 | - | board |
+| xiaohongshu | `xiaohongshu.trending` | 12 | - | - |
+| xiaohongshu (type=hot_search) | `xiaohongshu.trending:hot_search` | 12 | - | - |
 | douyin | `douyin.trending` | 2 | - | board |
 | douyin (type=videos) | `douyin.trending:videos` | 2 | - | board |
 | weibo | `weibo.trending` | 2 | - | board |
@@ -79,7 +81,7 @@ One post: text and numbers. `POST https://api.socialtoai.com/v1/detail`
 | Platform | Price key | Credits | Required | Optional |
 | --- | --- | --- | --- | --- |
 | tiktok | `tiktok.detail` | 2 | one of id / url | - |
-| tiktok (include=transcript) | `tiktok.detail:transcript` | 2 | one of id / url | - |
+| tiktok (include=transcript) | `tiktok.detail:transcript` | 2 | one of id / url | lang |
 | instagram | `instagram.detail` | 2 | one of id / url | - |
 | instagram (include=transcript) | `instagram.detail:transcript` | 2 | one of id / url | - |
 | x | `x.detail` | 1 | one of id / url | - |
@@ -87,7 +89,7 @@ One post: text and numbers. `POST https://api.socialtoai.com/v1/detail`
 | reddit | `reddit.detail` | 2 | one of id / url | - |
 | reddit (include=transcript) | `reddit.detail:transcript` | 2 | one of id / url | - |
 | youtube | `youtube.detail` | 2 | one of id / url | - |
-| youtube (include=transcript) | `youtube.detail:transcript` | 2 | one of id / url | - |
+| youtube (include=transcript) | `youtube.detail:transcript` | 2 | one of id / url | lang |
 | facebook | `facebook.detail` | 2 | url | - |
 | linkedin | `linkedin.detail` | 2 | one of id / url | - |
 | linkedin (include=transcript) | `linkedin.detail:transcript` | 2 | one of id / url | - |
@@ -104,7 +106,7 @@ One post: text and numbers. `POST https://api.socialtoai.com/v1/detail`
 | zhihu (type=article) | `zhihu.detail:article` | 2 | one of id / url | - |
 | zhihu (type=pin) | `zhihu.detail:pin` | 2 | one of id / url | - |
 | kuaishou | `kuaishou.detail` | 2 | one of id / url | - |
-| wechat_channels | `wechat_channels.detail` | 12 | id | - |
+| wechat_channels | `wechat_channels.detail` | 12 | one of id / url / export_id | - |
 
 ### comments
 
@@ -121,7 +123,7 @@ Comments under a post. `POST https://api.socialtoai.com/v1/comments`
 | youtube | `youtube.comments` | 2 | one of id / url | sort |
 | youtube (reply_of) | `youtube.comments:replies` | 2 | reply_of | - |
 | facebook | `facebook.comments` | 2 | id | - |
-| xiaohongshu | `xiaohongshu.comments` | 12 | one of id / url | - |
+| xiaohongshu | `xiaohongshu.comments` | 12 | one of id / url | sort |
 | xiaohongshu (reply_of) | `xiaohongshu.comments:replies` | 12 | id, reply_of | - |
 | douyin | `douyin.comments` | 2 | one of id / url | - |
 | douyin (reply_of) | `douyin.comments:replies` | 2 | id, reply_of | - |
@@ -129,7 +131,7 @@ Comments under a post. `POST https://api.socialtoai.com/v1/comments`
 | weibo (reply_of) | `weibo.comments:replies` | 2 | reply_of | - |
 | wechat | `wechat.comments` | 12 | url | - |
 | wechat (reply_of) | `wechat.comments:replies` | 12 | url, reply_of | - |
-| bilibili | `bilibili.comments` | 2 | id | - |
+| bilibili | `bilibili.comments` | 2 | id | sort |
 | bilibili (reply_of) | `bilibili.comments:replies` | 2 | id, reply_of | - |
 | zhihu | `zhihu.comments` | 2 | id | - |
 | zhihu (reply_of) | `zhihu.comments:replies` | 2 | reply_of | - |
@@ -180,7 +182,7 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 | xiaohongshu | `xiaohongshu.user_posts` | 12 | one of id / url | - |
 | douyin | `douyin.user_posts` | 2 | one of id / url | - |
 | weibo | `weibo.user_posts` | 2 | id | - |
-| wechat | `wechat.user_posts` | 12 | id | - |
+| wechat | `wechat.user_posts` | 12 | id | tab |
 | bilibili | `bilibili.user_posts` | 2 | id | - |
 | zhihu | `zhihu.user_posts` | 2 | username | - |
 | zhihu (type=answer) | `zhihu.user_posts:answers` | 2 | username | - |
@@ -195,22 +197,25 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 | Price key | Credits | Required | Optional |
 | --- | --- | --- | --- |
 | `tiktok.top_ad_detail` | 2 | id | - |
-| `tiktok.top_ad_search` | 2 | query | region, window, sort |
-| `tiktok.hashtag_videos` | 2 | id | - |
+| `tiktok.top_ad_search` | 2 | query | region, window, sort, limit |
+| `tiktok.hashtag_videos` | 2 | id | limit |
 | `tiktok.product_reviews` | 2 | id | - |
 | `tiktok.product_search` | 2 | query | - |
-| `tiktok.seller_products` | 2 | id | - |
+| `tiktok.seller_products` | 2 | id | limit |
 | `tiktok.product_detail` | 2 | id | - |
-| `tiktok.ad_search` | 2 | query | - |
+| `tiktok.ad_search` | 2 | one of query / advertiser | limit |
 | `tiktok.ad_detail` | 2 | one of id / url | - |
-| `tiktok.followers` | 2 | username | - |
-| `instagram.hashtag_posts` | 2 | id | - |
+| `tiktok.followers` | 2 | username | limit |
+| `tiktok.media` | 2 | one of id / url | - |
+| `tiktok.top_ad_market_search` | 72 | query, region | window, sort |
+| `instagram.hashtag_posts` | 2 | id | limit |
+| `instagram.media` | 2 | one of id / url | - |
 | `x.community` | 1 | id | - |
 | `x.community_posts` | 4 | id | - |
-| `x.list_posts` | 2 | id | - |
+| `x.list_posts` | 2 | id | limit |
 | `x.article` | 2 | id | - |
 | `x.quotes` | 4 | id | - |
-| `x.retweeters` | 2 | id | - |
+| `x.retweeters` | 2 | id | limit |
 | `x.thread` | 9 | id | - |
 | `x.followers` | 12 | username | - |
 | `x.following` | 12 | username | - |
@@ -220,69 +225,101 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 | `x.list_members` | 5 | id | - |
 | `reddit.user_subreddits` | 2 | username | - |
 | `reddit.subreddit` | 2 | id | - |
-| `reddit.subreddit_posts` | 2 | id | sort |
-| `youtube.community_posts` | 2 | one of id / username | - |
+| `reddit.subreddit_posts` | 2 | id | sort, window, limit |
+| `youtube.community_posts` | 2 | one of id / username | limit |
 | `youtube.community_post` | 2 | one of id / url | - |
 | `linkedin.ad_detail` | 2 | one of id / url | - |
-| `linkedin.ad_search` | 2 | query | region |
-| `xiaohongshu.kol_search` | 24 | query | - |
+| `linkedin.ad_search` | 2 | one of query / advertiser | region, limit |
+| `xiaohongshu.kol_search` | 24 | - | query, sort, followers_min, followers_max, rate_min, rate_max, cpm_min, cpm_max, median_reads_min, median_engagements_min, sponsored_median_reads_min, type, category, feature_tag, persona, location, gender, audience_gender, audience_age, industry, exclude, limit |
 | `xiaohongshu.kol_profile` | 24 | id | - |
 | `xiaohongshu.kol_audience` | 24 | id | - |
-| `xiaohongshu.kol_performance` | 24 | id | window |
+| `xiaohongshu.kol_performance` | 24 | id | window, tab |
 | `xiaohongshu.keyword_history` | 24 | keyword | - |
-| `xiaohongshu.product_search` | 12 | query | - |
+| `xiaohongshu.product_search` | 12 | query | limit |
 | `xiaohongshu.product_detail` | 12 | id | - |
 | `xiaohongshu.product_reviews` | 12 | id | - |
-| `xiaohongshu.kol_notes` | 24 | id | - |
+| `xiaohongshu.kol_notes` | 24 | id | tab, type, sort, traffic, feature_tag, category, limit |
 | `xiaohongshu.topic_notes` | 12 | id | - |
 | `xiaohongshu.keyword_related` | 24 | keyword | - |
 | `xiaohongshu.topic` | 12 | id | - |
-| `douyin.kol_search` | 3 | query | - |
+| `xiaohongshu.search_suggestions` | 12 | keyword | - |
+| `xiaohongshu.video_detail` | 12 | one of id / url | - |
+| `xiaohongshu.kol_follower_history` | 24 | id | window |
+| `xiaohongshu.kol_similar` | 24 | id | limit |
+| `xiaohongshu.kol_trending_notes` | 24 | - | board, query, window, type, limit |
+| `xiaohongshu.kol_costs` | 24 | id | tab |
+| `xiaohongshu.kol_cost_history` | 24 | id | window, tab |
+| `xiaohongshu.kol_follower_quality` | 24 | id | - |
+| `xiaohongshu.kol_note_metrics` | 24 | id | - |
+| `xiaohongshu.transcript` | 24 | one of id / url / job | speakers |
+| `xiaohongshu.media` | 12 | one of id / url | - |
+| `xiaohongshu.video_media` | 12 | one of id / url | - |
+| `douyin.kol_search` | 3 | query | followers_min, followers_max, cpm_min, cpm_max, gender, sort, limit |
 | `douyin.kol_profile` | 3 | one of id | - |
 | `douyin.kol_audience` | 3 | id | - |
 | `douyin.kol_performance` | 3 | id | window |
-| `douyin.brand_radar` | 2 | brand, since, until | - |
+| `douyin.brand_radar` | 2 | brand | since, until |
 | `douyin.account_history` | 2 | one of id | window |
 | `douyin.video_stats` | 2 | one of id / url | - |
 | `douyin.related_videos` | 2 | id | - |
-| `douyin.hashtag_videos` | 2 | id | - |
-| `douyin.keyword_audience` | 2 | keyword, since, until | - |
-| `douyin.keyword_history` | 4 | since, until, one of keyword / keywords | - |
+| `douyin.hashtag_videos` | 2 | id | sort, limit |
+| `douyin.keyword_audience` | 2 | keyword | since, until |
+| `douyin.keyword_history` | 4 | one of keyword / keywords | since, until |
 | `douyin.kol_rates` | 24 | id | - |
-| `douyin.kol_videos` | 3 | id | - |
-| `douyin.brand_history` | 2 | brand, since, until | - |
-| `douyin.account_top_videos` | 2 | id, since, until | - |
+| `douyin.kol_videos` | 3 | id | limit |
+| `douyin.brand_history` | 2 | brand | since, until |
+| `douyin.account_top_videos` | 2 | id | since, until |
 | `douyin.account_audience` | 2 | id | - |
 | `douyin.account_metrics` | 2 | id | - |
-| `douyin.keyword_related` | 2 | keyword, until | - |
+| `douyin.keyword_related` | 2 | keyword | until |
 | `douyin.keyword_videos` | 2 | query | - |
 | `douyin.index_topics` | 2 | - | board |
 | `douyin.kol_keywords` | 2 | id | - |
 | `douyin.kol_scores` | 5 | id | - |
 | `douyin.kol_content_mix` | 3 | id | - |
 | `douyin.marketing_calendar` | 3 | since, until | - |
-| `weibo.followers` | 2 | id | - |
+| `douyin.kol_video_report` | 3 | one of id / url | - |
+| `douyin.search_suggestions` | 12 | keyword | - |
+| `douyin.transcript` | 13 | one of id / url / job | speakers |
+| `douyin.media` | 2 | one of id / url | - |
+| `douyin.music` | 2 | id | - |
+| `douyin.product_search` | 15 | query | sort, limit |
+| `douyin.product_detail` | 15 | one of id / url | - |
+| `douyin.product_reviews` | 15 | one of id / url | sort, filter, limit |
+| `weibo.followers` | 2 | id | limit |
 | `weibo.likers` | 2 | one of id / url | - |
+| `weibo.transcript` | 13 | one of id / url / job | speakers |
+| `weibo.media` | 2 | one of id / url | - |
 | `wechat.article_stats` | 12 | url | - |
 | `wechat.account_owner` | 60 | id | - |
 | `wechat.keyword_history` | 60 | keyword | - |
 | `wechat.keyword_related` | 60 | keyword | - |
 | `wechat.miniprogram_search` | 60 | query | - |
+| `wechat.account_estimates` | 102 | query | - |
+| `wechat.article_with_stats` | 24 | url | - |
+| `bilibili.transcript` | 14 | one of id / url / job | speakers |
+| `bilibili.media` | 2 | one of id / url | - |
 | `zhihu.question_answers` | 2 | one of id / url | - |
-| `zhihu.column_articles` | 2 | id | - |
-| `zhihu.followers` | 2 | username | - |
+| `zhihu.column_articles` | 2 | id | limit |
+| `zhihu.followers` | 2 | username | limit |
+| `kuaishou.transcript` | 13 | one of id / url / job | speakers |
+| `kuaishou.media` | 2 | one of id / url | - |
 | `wechat_channels.collections` | 12 | id | - |
-| `wechat_channels.collection_videos` | 12 | id | - |
+| `wechat_channels.collection_videos` | 12 | id | limit |
 | `wechat_channels.video_stats` | 9 | id | - |
 | `wechat_channels.live_replays` | 12 | id | - |
-| `meta.ad_search` | 2 | query | region, sort, type |
-| `meta.advertiser_ads` | 2 | id | region, sort, type |
+| `wechat_channels.share_link` | 12 | id | - |
+| `wechat_channels.transcript` | 24 | one of id / url / export_id / job | speakers |
+| `wechat_channels.media` | 12 | one of id / url / export_id | - |
+| `meta.ad_search` | 2 | query | region, sort, type, limit |
+| `meta.advertiser_ads` | 2 | id | region, sort, type, limit |
 | `meta.advertiser_search` | 2 | query | - |
 | `meta.ad_detail` | 2 | one of id / url | - |
 | `meta.ad_transcript` | 2 | one of id / url | - |
-| `google.advertiser_ads` | 2 | id | region, type |
+| `google.advertiser_ads` | 2 | id | region, type, limit |
 | `google.advertiser_search` | 2 | query | region |
 | `google.ad_detail` | 2 | one of id / url | - |
+| `google.ad_media` | 2 | one of id / url | - |
 
 ## MCP tools
 
@@ -293,15 +330,15 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 - `user_profile`: Get one account's public profile: name, bio, verification and follower counts. Read-only. Each line: what to pass (a|b: either one), then platforms at 2 credits a call unless numbered. A list of platforms: a call each. Failed calls cost 0.
 - `user_posts`: List what one account has published. Read-only. Each line: what to pass (a|b: either one), then platforms at 2 credits a call unless numbered. A list of platforms: a call each. Failed calls cost 0. Need 100 items? Pass limit=100 (a call a page).
 - `find`: Find what can be called by what the user wants done, in their words, English or Chinese: results are the calls, best first, with parameters, credits and a call that works; recommended, if any, is the tool or watch that does the whole job. Free. Asked about docs or code, adds the links. not_offered: results are only the closest: tell the user, never pass those off as what was asked for.
-- `call`: Call one platform-specific capability by its op ("platform.name"): what the six actions do not cover. find finds an op by what it does; capabilities lists each with its parameters and its credits per call (1 to 60). Read-only. A failed call costs 0.
+- `call`: Call one platform-specific capability by its op ("platform.name"): what the six actions do not cover. find finds an op by what it does; capabilities lists each with its parameters and its credits per call (1 to 102). Read-only. A failed call costs 0.
 - `capabilities`: What can be called now. With platform: each action and op there, with parameters, credits, page size, fields it cannot give and a call that works. Without: only the platforms and how many calls each has. Free.
-- `account`: Whose key or app this is: plan, balance, today's spend and limits; a purchase link needing no sign-in (repeat purchase.display). Free. After insufficient_balance: give the user error.fix.action_url as is; once paid, call this to confirm, then repeat the call with the same arguments. Scripts: for_scripts.
+- `account`: Whose key or app this is: plan, balance, today's spend and limits. Free. Scripts: for_scripts.
 - `brand_buzz`: What people say about a brand or product on each platform: the share of each attitude, what is mentioned most, and the posts with the most engagement, each with its source link. Runs on our side. A costly or long run quotes its price first.
 - `comment_insights`: What the comments under your posts are about: the topics and their shares, the questions asked, who wants to buy and what is complained about, with the comments quoted. Runs on our side. A costly or long run quotes its price first.
 - `find_creators`: Creators on one platform for a niche: their size, their recent posts, and how well each fits what you asked for, with the reasons. Runs on our side. A costly or long run quotes its price first.
 - `account_watch`: What a set of accounts published lately and which posts did clearly better than each account's usual. It runs once. Runs on our side. A costly or long run quotes its price first. To repeat it daily, use watch.
 - `creator_card`: One creator across platforms: the accounts found for the same person, with followers, posts, engagement and how strong the evidence is that each is theirs. Runs on our side. A costly or long run quotes its price first.
-- `research`: Run one of these by its name, on our side. A costly or long run quotes its price first. Pass links whole, as given. On error, follow error.fix. Tell the user billing.display.
+- `research`: Run one of these by name. A costly or long run quotes its price first. Pass links whole, as given. On error, follow error.fix. Tell the user billing.display.
 - `watch`: Daily watch: a search, action, op or tool we run again every day or week. The first run is the baseline; then only what is new goes to email, webhooks, a Feishu/WeCom/Slack chat, RSS and watch_news.
 - `watch_news`: What the user's watches found that they have not been shown yet, newest first, with each watch, its time and status. Use it when the user asks what is new. Free. Pass id for one watch; what is shown is not shown again.
 
@@ -355,7 +392,7 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 
 ## Facts
 
-- Platforms (18): TikTok, Instagram, X (Twitter), Reddit, YouTube, Facebook, LinkedIn, Threads, Telegram, Pinterest, Xiaohongshu (RedNote), Douyin, Weibo, WeChat Articles, Bilibili, Zhihu, Kuaishou, WeChat Channels
+- Platforms (19): TikTok, Instagram, X (Twitter), Reddit, YouTube, Facebook, LinkedIn, Threads, Telegram, Pinterest, Xiaohongshu (RedNote), Douyin, Weibo, WeChat Articles, Bilibili, Zhihu, Kuaishou, WeChat Channels, Baidu Tieba
 - Ad libraries (2): Meta Ad Library, Google Ads Transparency
 - Actions (6): search, trending, detail, comments, user_profile, user_posts, plus a catalog of platform-specific interfaces (find / call)
 - Tools (7): Brand buzz, Comment analysis, Account snapshot, Find creators, Creator profile, Bulk link data, Viral finder
@@ -366,6 +403,6 @@ Posts from one account. `POST https://api.socialtoai.com/v1/user_posts`
 - Free: 100 credits on sign-up, no card. Credits never expire. No subscription. No refunds.
 - Charged: successful calls, including a search that ran and found nothing, and a lookup of something that is not there where the platform's source charges for it (the answer says so). Not charged: failed calls.
 - Limits: 5 requests per second per key; 20 per second after the first purchase
-- Payment: card or Alipay, priced in USD
+- Payment: card, Alipay or WeChat Pay, priced in USD
 - Data: content and account information publicly visible on the platform; commenters are anonymised
-- Updated: 2026-11-01 · price version pv_29229c6acba5
+- Updated: 2026-12-10 · price version pv_e9b80f58885d
