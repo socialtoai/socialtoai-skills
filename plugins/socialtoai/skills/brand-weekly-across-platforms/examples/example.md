@@ -79,4 +79,4 @@ Instagram had 1 post about Notion this week: too small a sample to compare. Enga
 
 1 request, 84 credits (≈ $0.28 at the $10 pack). The quote and reading the rows back were free.
 
-Want this every Monday without asking? Say “watch it every week”.
+Only need alerts? Preview a smaller watch before spending anything on a table. For the five platforms above, the table costs 84 credits. A separate weekly watch uses its first run to set a baseline and sends links only when later checks find new posts. The table plus two checks costs 252 credits. Starting with 100 leaves 16 after the table, too little for the first check. A free watch pauses for insufficient credits. One free account allows one watch covering up to five platforms. Adding Xiaohongshu brings the six-platform table to 120 credits. Successful checks can cost credits even without new posts. Pause to stop future checks.

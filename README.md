@@ -14,9 +14,9 @@ A recorded run on the live service, 2026-12-10 ([the whole table](plugins/social
 >
 > **Spent:** 84 credits, $0.28.
 >
-> Want this every Monday without asking? Say “watch it every week”.
+> Only need alerts? Preview a smaller watch before spending anything on a table. For the five platforms above, the table costs 84 credits. A separate weekly watch uses its first run to set a baseline and sends links only when later checks find new posts. The table plus two checks costs 252 credits. Starting with 100 leaves 16 after the table, too little for the first check. A free watch pauses for insufficient credits. One free account allows one watch covering up to five platforms. Adding Xiaohongshu brings the six-platform table to 120 credits. Successful checks can cost credits even without new posts. Pause to stop future checks.
 
-The work happens on our side, so your AI does not spend tens of thousands of tokens stitching calls together. The brand table and the keyword table each become a watch with one sentence: the new results arrive every week or every day by email, webhook or a Feishu, WeCom or Slack group.
+You can schedule checks for a brand or keyword after a quote and your confirmation. The first successful check records a baseline. Later checks can send new items by email, webhook or a Feishu, WeCom or Slack group. To get another full table, run the skill again.
 
 ## Install
 
@@ -62,7 +62,7 @@ Examples marked recorded are built from recorded runs; each says which parts cam
 
 ### Which one to pick
 
-- **A brand across platforms:** `brand-weekly-across-platforms` gives this week's evidence table on every platform you name, with the posts behind each number, and turns into a Monday watch. `weekly-brand-report` is the report to forward: compared with last week and with up to 2 competitors, on up to 5 platforms. `overseas-reputation-check` reads a brand abroad, with translations.
+- **A brand across platforms:** `brand-weekly-across-platforms` gives this week's evidence table on every platform you name, with sample sizes and representative posts, marking profile-only links, and offers optional Monday checks for new posts after a separate scheduled baseline. `weekly-brand-report` is the report to forward: compared with last week and with up to 2 competitors, on up to 5 platforms. `overseas-reputation-check` reads a brand abroad, with translations.
 - **Comments:** `comment-pain-table` works from post links on any platforms, mixed, and gives pains, asks and alternatives in one table. `reddit-x-complaints` starts from a product name and finds the Reddit and X threads itself. `douyin-comment-pain-points` does the same for Douyin videos. Both stay; use them when you have a name, not links.
 - **What is new:** `keyword-new-posts` for a term on many platforms; `trending-topic-ideas` for what is hot in a niche.
 
