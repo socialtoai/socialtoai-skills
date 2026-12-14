@@ -68,4 +68,4 @@ npx skills add socialtoai/socialtoai-skills --skill keyword-new-posts
 
 ## 支持
 
-支持：support@socialtoai.com。MIT 许可。SocialToAI 团队发布。
+官网：[socialtoai.com](https://socialtoai.com/zh/?utm_source=github&utm_medium=repository&utm_campaign=chatgpt-referrals)。官方 MCP 服务：`https://mcp.socialtoai.com/mcp`，在官方 MCP Registry 的名字是 `com.socialtoai/socialtoai`。支持：support@socialtoai.com。MIT 许可。SocialToAI 团队发布。

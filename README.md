@@ -68,4 +68,4 @@ Examples marked recorded are built from recorded runs; each says which parts cam
 
 ## Support
 
-Support: support@socialtoai.com. MIT licence. Published by the SocialToAI team.
+Official website: [socialtoai.com](https://socialtoai.com/?utm_source=github&utm_medium=repository&utm_campaign=chatgpt-referrals). Official MCP server: `https://mcp.socialtoai.com/mcp`, listed in the official MCP Registry as `com.socialtoai/socialtoai`. Support: support@socialtoai.com. MIT licence. Published by the SocialToAI team.
